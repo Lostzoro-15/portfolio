@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+    background: #070A12 !important;
+  }
+
+  html:not(.dark),
+  html:not(.dark) body {
+    background: #f2f5fc !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .portfolio-container {
+    width: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .portfolio-section {
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (min-width: 640px) {
+    .card-grid-2,
+    .card-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .card-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .equal-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 24px;
+  }
+
+  .icon-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-signature {
+  font-family: var(--font-script);
+}
+
+/* Signature wave animation */
+@keyframes gentle-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(-10deg);
+  }
+  20% {
+    transform: rotate(12deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(9deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: gentle-wave 1.8s infinite;
+}
+
+/* Subtle float animation for flat SVG illustrations */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: gentle-float 6s ease-in-out 0.6s infinite;
+}
+
+/* 3D Mechanical Keyboard helpers */
+.keyboard-perspective {
+  perspective: 1100px;
+}
+
+.keyboard-deck {
+  transform: rotateX(18deg) rotateZ(-3deg);
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 640px) {
+  .keyboard-deck {
+    transform: rotateX(10deg) rotateZ(0deg);
+  }
+}
+
+/* Typewriter caret */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Subtle gradient accent on name */
+@keyframes text-shimmer {
+  to { background-position: 200% center; }
+}
+.text-shimmer {
+  background-image: linear-gradient(90deg, #603cba, #6c63ff, #38bdf8, #6c63ff, #603cba);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 7s linear infinite;
+}
+.dark .text-shimmer {
+  background-image: linear-gradient(90deg, #c4bfff, #8e88ff, #7dd3fc, #8e88ff, #c4bfff);
+}
+
+/* Drifting aurora blobs behind the hero */
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, 32px) scale(1.08); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 24px) scale(1.06); }
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.28;
+}
+.aurora-1 { top: -120px; left: -80px; width: 380px; height: 380px; background: #6c63ff; animation: aurora-drift-a 16s ease-in-out infinite; }
+.aurora-2 { top: 30%; right: -100px; width: 340px; height: 340px; background: #38bdf8; animation: aurora-drift-b 20s ease-in-out infinite; }
+.aurora-3 { bottom: -140px; left: 35%; width: 320px; height: 320px; background: #c084fc; animation: aurora-drift-a 22s ease-in-out infinite reverse; }
+.dark .aurora-blob { opacity: 0.14; }
+
+/* Shine sweep across buttons on hover */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after { left: 130%; }
+
+/* Mouse-following glow inside cards */
+.spotlight-card { position: relative; overflow: hidden; }
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(108, 99, 255, 0.12), transparent 70%);
+}
+.spotlight-card:hover::before { opacity: 1; }
+.dark .spotlight-card::before {
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(142, 136, 255, 0.16), transparent 70%);
+}
+
+/* Glow that follows the cursor across the page */
+.cursor-glow {
+  background: radial-gradient(420px circle at var(--cx, 50%) var(--cy, 50%), rgba(108, 99, 255, 0.08), transparent 60%);
+}
+.dark .cursor-glow {
+  background: radial-gradient(420px circle at var(--cx, 50%) var(--cy, 50%), rgba(142, 136, 255, 0.1), transparent 60%);
+}
+
+/* Keep all sections, main, and footer transparent so the fixed sky canvas shines through seamlessly */
+:root:not(.sky-off) main,
+:root:not(.sky-off) main > section,
+:root:not(.sky-off) footer {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Crisp text contrast over bright daytime or overcast skies on open transparent sections */
+:root:not(.sky-off).dark main > section h2,
+:root:not(.sky-off).dark main > section > div > p,
+:root:not(.sky-off).dark footer {
+  text-shadow: 0 1px 10px rgba(6, 9, 19, 0.58);
+}
+
+:root:not(.sky-off).dark .text-shimmer {
+  text-shadow: none;
+  filter: drop-shadow(0 2px 10px rgba(6, 9, 19, 0.42));
+}
+
+:root:not(.sky-off).dark main article,
+:root:not(.sky-off).dark main .spotlight-card,
+:root:not(.sky-off).dark main .glass-card {
+  background-color: rgba(10, 14, 24, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+:root:not(.sky-off).dark main .cert-card:hover {
+  border-color: rgba(99, 102, 241, 0.45) !important;
+}
+
+:root:not(.sky-off):not(.dark) main article,
+:root:not(.sky-off):not(.dark) main .spotlight-card,
+:root:not(.sky-off):not(.dark) main .glass-card {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Shooting star trailing micro-sparkles */
+@keyframes sparkle-trail {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, var(--sy, 4px)) scale(0.2);
+  }
+}
+
+.shooting-sparkle {
+  animation: sparkle-trail 0.55s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-wave,
+  .animate-float,
+  .animate-float-delayed,
+  .aurora-blob,
+  .text-shimmer,
+  .typing-caret {
+    animation: none !important;
+  }
+}
